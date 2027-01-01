@@ -1,0 +1,11 @@
+figure,seed_set,value
+"breakeven effort weight, bandit vs static gates, baseline",fresh50,0.033128651349645405
+"breakeven effort weight, bandit vs static gates, baseline",test5,0.020573953078729737
+"released share under stress, static gates, percent",test5,99.249343832021
+"released share under stress, bandit, percent",test5,93.60104986876641
+"released share under stress, Q-learner seed 0, percent",test5,96.11548556430446
+"hazard rate among cases no rule obligates, baseline, percent",test5,3.2500237574836075
+"released share under stress, static gates, percent",fresh50,99.38973821334126
+"released share under stress, bandit, percent",fresh50,93.77950250624606
+"released share under stress, Q-learner seed 0, percent",fresh50,96.24506444260149
+"hazard rate among cases no rule obligates, baseline, percent",fresh50,3.1015900976408974

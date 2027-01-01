@@ -1,0 +1,9 @@
+arm,params,validation_cost
+bandit|seven levels,{'alpha': 0.01},54.989973343642895
+bandit|levels 1 to 5,{'alpha': 1.0},74.18660418702301
+"bandit|levels 1, 5, 6, 7",{'alpha': 0.5},51.77352220537218
+bandit|levels 1 and 5,{'alpha': 0.5},57.3347984242869
+q|seven levels,"{'lr': 0.01, 'epsilon': 0.05}",57.448623214671464
+q|levels 1 to 5,"{'lr': 0.005, 'epsilon': 0.05}",69.85123415251432
+"q|levels 1, 5, 6, 7","{'lr': 0.01, 'epsilon': 0.05}",54.8519731469764
+q|levels 1 and 5,"{'lr': 0.005, 'epsilon': 0.05}",61.68774816536014

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{ink}{HTML}{244A50}
+\definecolor{pale}{HTML}{EFF3F4}
+\definecolor{edge}{HTML}{8A8A8A}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  input/.style={draw=edge,line width=.7pt,minimum width=3.72cm,minimum height=1.55cm,align=center,inner sep=3pt},
+  arrow/.style={-{Latex[length=2.4mm]},ink,line width=1.1pt},
+  outcome/.style={line width=.9pt,minimum height=1.25cm,align=center}]
+\node[anchor=west,text=ink] at (0,8.05) {INPUTS AT RELEASE TIME};
+\foreach \i/\x/\ttl/\la/\lb in {
+ 0/1.86/Output and context/Exact output bytes/Case and current revisions,
+ 1/5.72/Contract/{Roles, reviewers \(k\), window}/Oversight floor,
+ 2/9.58/Enforced action/Policy proposal/raised to the SVL floor,
+ 3/13.44/Receipts/{Reviewer, decision, time}/Recorded roles and revisions}
+{\node[input] (i\i) at (\x,6.9) {\textbf{\ttl}\\\la\\\lb};}
+\fill[pale] (0,1.75) rectangle (15.3,5.25);
+\draw[ink,line width=1.2pt] (0,1.75) rectangle (15.3,5.25);
+\fill[ink] (0,4.6) rectangle (15.3,5.25);
+\node[anchor=west,text=white,font=\normalsize\bfseries] at (.2,4.92) {RELEASE GATE};
+\node[anchor=east,text=white] at (15.1,4.92) {Implemented: one in-memory instance};
+\foreach \i in {0,...,3}{\draw[arrow] (i\i.south) -- (i\i.south |- 0,5.25);}
+\foreach \n/\y/\txt in {1/4.2/Case known and not already released,2/3.55/Output hash and both revisions match,3/2.9/Release time within the window,4/2.25/Enforced action meets the floor}
+{\node[anchor=west] at (.25,\y) {\textbf{\n}\quad\txt};}
+\foreach \n/\y/\txt in {5/4.2/No applicable qualified rejection,6/3.55/Every required role has an applicable approval,7/2.9/At least \(k\) distinct qualified approvers}
+{\node[anchor=west] at (8,\y) {\textbf{\n}\quad\txt};}
+\draw[edge,line width=.4pt] (7.75,2.0) -- (7.75,4.4);
+\node[outcome,draw=black!70,minimum width=7.3cm] (hold) at (3.75,.05) {\textbf{HOLD}\\Do not release; return a reason code};
+\node[outcome,draw=ink,fill=pale,minimum width=7.3cm] (permit) at (11.55,.05) {\textbf{\textcolor{ink}{PERMIT}}\\Record the release; no external action executed};
+\draw[arrow] (3.75,1.75) -- node[fill=white,inner sep=2pt]{Any check fails} (hold.north);
+\draw[arrow] (11.55,1.75) -- node[fill=white,inner sep=2pt]{All checks pass} (permit.north);
+\node[anchor=west] at (0,-1.0) {Trusted inputs do not establish rule completeness, reviewer correctness or what the reviewer's screen displayed.};
+\end{tikzpicture}
+\end{document}

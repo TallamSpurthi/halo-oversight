@@ -1,0 +1,72 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{244A50}
+\definecolor{edge}{HTML}{8A8A8A}
+\begin{document}
+\small
+\begin{tikzpicture}[
+  lab/.style={font=\footnotesize,inner sep=1.5pt,outer sep=2pt,fill=white,fill opacity=.85,text opacity=1},
+  isolab/.style={anchor=west,font=\footnotesize,text=edge,inner sep=2pt}]
+\begin{axis}[
+  width=9.6cm,height=6.6cm,scale only axis,
+  xmin=500,xmax=1800,ymin=0,ymax=125,
+  xtick={600,800,1000,1200,1400,1600,1800},
+  xticklabel style={font=\footnotesize},
+  /pgf/number format/1000 sep={\mathord{,}},
+  yticklabel style={font=\footnotesize},
+  xlabel={Reviewer effort, minutes per 1,000 arrivals},
+  ylabel={Weighted harm per 1,000 arrivals},
+  label style={font=\footnotesize},
+  axis line style={edge},tick style={edge},
+  clip=false,
+  iso/.style={edge!45,line width=.4pt,forget plot},
+  pt/.style={only marks,mark=*,mark size=2pt,color=ink},
+  ptopen/.style={only marks,mark=o,mark size=2pt,color=ink,mark options={line width=.8pt}},
+]
+\addplot[iso] coordinates {(500.0,20.000) (1500.0,0.000)};
+\addplot[iso] coordinates {(500.0,30.000) (1800.0,4.000)};
+\node[isolab] at (axis cs:1800,4.000) {40};
+\addplot[iso] coordinates {(500.0,40.000) (1800.0,14.000)};
+\node[isolab] at (axis cs:1800,14.000) {50};
+\addplot[iso] coordinates {(500.0,50.000) (1800.0,24.000)};
+\node[isolab] at (axis cs:1800,24.000) {60};
+\addplot[iso] coordinates {(500.0,60.000) (1800.0,34.000)};
+\node[isolab] at (axis cs:1800,34.000) {70};
+\addplot[iso] coordinates {(500.0,70.000) (1800.0,44.000)};
+\node[isolab] at (axis cs:1800,44.000) {80};
+\addplot[iso] coordinates {(500.0,80.000) (1800.0,54.000)};
+\node[isolab] at (axis cs:1800,54.000) {90};
+\addplot[iso] coordinates {(500.0,90.000) (1800.0,64.000)};
+\node[isolab] at (axis cs:1800,64.000) {100};
+\addplot[iso] coordinates {(500.0,100.000) (1800.0,74.000)};
+\node[isolab] at (axis cs:1800,74.000) {110};
+\addplot[iso] coordinates {(500.0,110.000) (1800.0,84.000)};
+\node[isolab] at (axis cs:1800,84.000) {120};
+\addplot[iso] coordinates {(500.0,120.000) (1800.0,94.000)};
+\node[isolab] at (axis cs:1800,94.000) {130};
+\addplot[iso] coordinates {(750.0,125.000) (1800.0,104.000)};
+\node[isolab] at (axis cs:1800,104.000) {140};
+\addplot[iso] coordinates {(1250.0,125.000) (1800.0,114.000)};
+\node[isolab] at (axis cs:1800,114.000) {150};
+\addplot[pt] coordinates {(599.8,115.710)};
+\node[lab,anchor=west] at (axis cs:599.8,115.710) {Minimum obligation};
+\addplot[pt] coordinates {(866.8,46.303)};
+\node[lab,anchor=east] at (axis cs:866.8,46.303) {Static risk threshold};
+\addplot[pt] coordinates {(1145.3,54.422)};
+\node[lab,anchor=west] at (axis cs:1145.3,54.422) {Confidence threshold};
+\addplot[pt] coordinates {(796.0,83.225)};
+\node[lab,anchor=west] at (axis cs:796.0,83.225) {Risk matrix};
+\addplot[pt] coordinates {(984.9,61.797)};
+\node[lab,anchor=west] at (axis cs:984.9,61.797) {Capacity-aware threshold};
+\addplot[pt] coordinates {(1680.5,18.886)};
+\node[lab,anchor=east] at (axis cs:1680.5,18.886) {LinUCB bandit};
+\addplot[pt] coordinates {(1218.9,30.079)};
+\node[lab,anchor=north west] at (axis cs:1218.9,30.079) {Q-learner, seed 0};
+\addplot[ptopen] coordinates {(1225.1,41.591)};
+\node[lab,anchor=south west] at (axis cs:1225.1,41.591) {Q-learner, five-seed mean};
+\node[anchor=south west,font=\footnotesize\itshape,text=edge,inner sep=2pt] at (axis cs:1800,117) {Cost};
+\end{axis}
+\end{tikzpicture}
+\end{document}

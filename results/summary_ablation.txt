@@ -1,0 +1,142 @@
+HALO evaluation suite
+
+==============================================================================
+  Post hoc ablation (not part of the protocol)
+==============================================================================
+
+
+set     cond      policy        arm                    cost   harm effort  with.  rel.% catch% holds
+test5   baseline  Static gates  levels 1 and 5         56.7   39.4    866    0.0 100.00   90.6     0
+test5   baseline  Bandit        seven levels           56.3   22.5   1670    0.3  99.97   94.7     0
+test5   baseline  Bandit        levels 1 to 5          75.5   46.0   1478    0.0 100.00   89.3     0
+test5   baseline  Bandit        levels 1, 5, 6, 7      56.2   32.2   1202    0.0 100.00   92.2     0
+test5   baseline  Bandit        levels 1 and 5         60.6   46.2    722    0.0 100.00   89.4     0
+test5   baseline  Q-learner     seven levels           64.8   40.3   1222    0.0 100.00   90.3     0
+test5   baseline  Q-learner     levels 1 to 5          75.3   58.6    836    0.0 100.00   86.0     0
+test5   baseline  Q-learner     levels 1, 5, 6, 7      54.2   25.3   1443    0.0 100.00   94.0     0
+test5   baseline  Q-learner     levels 1 and 5         61.6   44.8    841    0.0 100.00   89.2     0
+test5   stress    Static gates  levels 1 and 5         66.0   41.7    842    7.5  99.25   84.3     0
+test5   stress    Bandit        seven levels           96.9   13.2    988   64.0  93.60   54.4     0
+test5   stress    Bandit        levels 1 to 5          84.9   48.5   1445    7.5  99.25   82.9     0
+test5   stress    Bandit        levels 1, 5, 6, 7      84.8   22.3    851   45.6  95.44   64.0     0
+test5   stress    Bandit        levels 1 and 5         67.3   45.9    695    7.5  99.25   83.6     0
+test5   stress    Q-learner     seven levels           85.2   34.8   1018   30.0  96.99   71.2     0
+test5   stress    Q-learner     levels 1 to 5          83.0   59.3    808    7.5  99.25   80.1     0
+test5   stress    Q-learner     levels 1, 5, 6, 7      85.1   16.7   1044   47.5  95.25   64.0     0
+test5   stress    Q-learner     levels 1 and 5         69.5   45.7    817    7.5  99.25   83.3     0
+fresh50 baseline  Static gates  levels 1 and 5         63.6   46.3    867    0.0 100.00   89.0     0
+fresh50 baseline  Bandit        seven levels           53.0   18.9   1681    0.5  99.95   95.2     0
+fresh50 baseline  Bandit        levels 1 to 5          80.8   51.5   1461    0.0 100.00   87.6     0
+fresh50 baseline  Bandit        levels 1, 5, 6, 7      53.9   29.5   1219    0.0 100.00   92.9     0
+fresh50 baseline  Bandit        levels 1 and 5         62.3   47.7    730    0.0 100.00   88.7     0
+fresh50 baseline  Q-learner     seven levels           66.1   41.6   1225    0.0 100.00   90.0     0
+fresh50 baseline  Q-learner     levels 1 to 5          78.3   61.4    845    0.0 100.00   85.3     0
+fresh50 baseline  Q-learner     levels 1, 5, 6, 7      53.4   24.1   1460    0.1  99.99   94.1     0
+fresh50 baseline  Q-learner     levels 1 and 5         67.6   50.6    850    0.0 100.00   87.9     0
+fresh50 stress    Static gates  levels 1 and 5         66.1   43.4    832    6.1  99.39   85.5     0
+fresh50 stress    Bandit        seven levels           96.0   14.0    991   62.2  93.78   54.8     0
+fresh50 stress    Bandit        levels 1 to 5          83.9   49.3   1428    6.1  99.39   84.0     0
+fresh50 stress    Bandit        levels 1, 5, 6, 7      85.0   24.0    852   43.9  95.60   64.8     0
+fresh50 stress    Bandit        levels 1 and 5         65.3   45.3    695    6.1  99.39   85.0     0
+fresh50 stress    Q-learner     seven levels           85.0   36.1   1021   28.4  97.16   72.2     0
+fresh50 stress    Q-learner     levels 1 to 5          81.7   59.4    811    6.1  99.39   81.6     0
+fresh50 stress    Q-learner     levels 1, 5, 6, 7      85.9   19.3   1056   45.5  95.45   64.8     0
+fresh50 stress    Q-learner     levels 1 and 5         70.5   48.1    815    6.1  99.39   84.3     0
+
+Paired cost differences (per 1,000 arrivals; Q-learner averaged over its seeds)
+  test5   baseline  Bandit     seven levels minus static gates          -0.5 [-7.9, +7.0]  lower on 3/5
+  test5   baseline  Bandit     levels 1 to 5 minus seven levels        +19.2 [+11.6, +26.9]  lower on 0/5
+  test5   baseline  Bandit     levels 1 to 5 minus static gates        +18.8 [+15.8, +21.8]  lower on 0/5
+  test5   baseline  Bandit     levels 1, 5, 6, 7 minus seven levels     -0.0 [-4.8, +4.7]  lower on 3/5
+  test5   baseline  Bandit     levels 1, 5, 6, 7 minus static gates     -0.5 [-7.3, +6.3]  lower on 2/5
+  test5   baseline  Bandit     levels 1 and 5 minus seven levels        +4.4 [-1.4, +10.1]  lower on 1/5
+  test5   baseline  Bandit     levels 1 and 5 minus static gates        +3.9 [+1.7, +6.1]  lower on 0/5
+  test5   baseline  Q-learner  seven levels minus static gates          +8.0 [+4.2, +11.9]  lower on 0/5
+  test5   baseline  Q-learner  levels 1 to 5 minus seven levels        +10.6 [+7.2, +14.0]  lower on 0/5
+  test5   baseline  Q-learner  levels 1 to 5 minus static gates        +18.6 [+14.8, +22.4]  lower on 0/5
+  test5   baseline  Q-learner  levels 1, 5, 6, 7 minus seven levels    -10.6 [-14.2, -6.9]  lower on 5/5
+  test5   baseline  Q-learner  levels 1, 5, 6, 7 minus static gates     -2.6 [-8.8, +3.7]  lower on 3/5
+  test5   baseline  Q-learner  levels 1 and 5 minus seven levels        -3.1 [-5.5, -0.8]  lower on 5/5
+  test5   baseline  Q-learner  levels 1 and 5 minus static gates        +4.9 [-0.5, +10.3]  lower on 1/5
+  test5   stress    Bandit     seven levels minus static gates         +30.9 [+27.7, +34.0]  lower on 0/5
+  test5   stress    Bandit     levels 1 to 5 minus seven levels        -12.0 [-17.5, -6.5]  lower on 5/5
+  test5   stress    Bandit     levels 1 to 5 minus static gates        +18.9 [+16.1, +21.6]  lower on 0/5
+  test5   stress    Bandit     levels 1, 5, 6, 7 minus seven levels    -12.0 [-16.0, -8.1]  lower on 5/5
+  test5   stress    Bandit     levels 1, 5, 6, 7 minus static gates    +18.8 [+15.6, +22.1]  lower on 0/5
+  test5   stress    Bandit     levels 1 and 5 minus seven levels       -29.6 [-33.4, -25.8]  lower on 5/5
+  test5   stress    Bandit     levels 1 and 5 minus static gates        +1.3 [-0.9, +3.4]  lower on 1/5
+  test5   stress    Q-learner  seven levels minus static gates         +19.1 [+16.2, +22.0]  lower on 0/5
+  test5   stress    Q-learner  levels 1 to 5 minus seven levels         -2.2 [-4.6, +0.2]  lower on 4/5
+  test5   stress    Q-learner  levels 1 to 5 minus static gates        +16.9 [+13.7, +20.2]  lower on 0/5
+  test5   stress    Q-learner  levels 1, 5, 6, 7 minus seven levels     -0.1 [-2.5, +2.3]  lower on 1/5
+  test5   stress    Q-learner  levels 1, 5, 6, 7 minus static gates    +19.0 [+16.3, +21.8]  lower on 0/5
+  test5   stress    Q-learner  levels 1 and 5 minus seven levels       -15.7 [-17.5, -13.9]  lower on 5/5
+  test5   stress    Q-learner  levels 1 and 5 minus static gates        +3.5 [-0.9, +7.9]  lower on 1/5
+  fresh50 baseline  Bandit     seven levels minus static gates         -10.7 [-12.8, -8.5]  lower on 44/50
+  fresh50 baseline  Bandit     levels 1 to 5 minus seven levels        +27.8 [+25.6, +30.0]  lower on 0/50
+  fresh50 baseline  Bandit     levels 1 to 5 minus static gates        +17.1 [+15.9, +18.3]  lower on 0/50
+  fresh50 baseline  Bandit     levels 1, 5, 6, 7 minus seven levels     +0.9 [-0.4, +2.2]  lower on 23/50
+  fresh50 baseline  Bandit     levels 1, 5, 6, 7 minus static gates     -9.8 [-11.7, -7.8]  lower on 45/50
+  fresh50 baseline  Bandit     levels 1 and 5 minus seven levels        +9.4 [+7.2, +11.5]  lower on 7/50
+  fresh50 baseline  Bandit     levels 1 and 5 minus static gates        -1.3 [-2.4, -0.3]  lower on 32/50
+  fresh50 baseline  Q-learner  seven levels minus static gates          +2.5 [+1.1, +3.8]  lower on 12/50
+  fresh50 baseline  Q-learner  levels 1 to 5 minus seven levels        +12.2 [+10.7, +13.8]  lower on 0/50
+  fresh50 baseline  Q-learner  levels 1 to 5 minus static gates        +14.7 [+13.4, +15.9]  lower on 0/50
+  fresh50 baseline  Q-learner  levels 1, 5, 6, 7 minus seven levels    -12.7 [-13.6, -11.8]  lower on 50/50
+  fresh50 baseline  Q-learner  levels 1, 5, 6, 7 minus static gates    -10.2 [-12.0, -8.5]  lower on 47/50
+  fresh50 baseline  Q-learner  levels 1 and 5 minus seven levels        +1.5 [+0.1, +2.9]  lower on 20/50
+  fresh50 baseline  Q-learner  levels 1 and 5 minus static gates        +4.0 [+2.9, +5.0]  lower on 7/50
+  fresh50 stress    Bandit     seven levels minus static gates         +29.9 [+28.1, +31.6]  lower on 0/50
+  fresh50 stress    Bandit     levels 1 to 5 minus seven levels        -12.1 [-14.0, -10.2]  lower on 48/50
+  fresh50 stress    Bandit     levels 1 to 5 minus static gates        +17.8 [+16.7, +18.9]  lower on 0/50
+  fresh50 stress    Bandit     levels 1, 5, 6, 7 minus seven levels    -11.1 [-12.3, -9.9]  lower on 50/50
+  fresh50 stress    Bandit     levels 1, 5, 6, 7 minus static gates    +18.8 [+17.0, +20.6]  lower on 1/50
+  fresh50 stress    Bandit     levels 1 and 5 minus seven levels       -30.8 [-32.5, -29.0]  lower on 50/50
+  fresh50 stress    Bandit     levels 1 and 5 minus static gates        -0.9 [-1.7, -0.1]  lower on 33/50
+  fresh50 stress    Q-learner  seven levels minus static gates         +18.8 [+17.5, +20.1]  lower on 0/50
+  fresh50 stress    Q-learner  levels 1 to 5 minus seven levels         -3.2 [-4.6, -1.9]  lower on 39/50
+  fresh50 stress    Q-learner  levels 1 to 5 minus static gates        +15.6 [+14.4, +16.8]  lower on 0/50
+  fresh50 stress    Q-learner  levels 1, 5, 6, 7 minus seven levels     +0.9 [+0.2, +1.6]  lower on 18/50
+  fresh50 stress    Q-learner  levels 1, 5, 6, 7 minus static gates    +19.7 [+18.3, +21.2]  lower on 0/50
+  fresh50 stress    Q-learner  levels 1 and 5 minus seven levels       -14.4 [-15.4, -13.4]  lower on 50/50
+  fresh50 stress    Q-learner  levels 1 and 5 minus static gates        +4.4 [+3.6, +5.2]  lower on 4/50
+
+Rule coverage
+  test5   cov 1.0 Min. obligation   cost  122.7  harm  110.8  effort    592
+  test5   cov 1.0 Static gates      cost   56.7  harm   39.4  effort    866
+  test5   cov 1.0 Bandit            cost   56.3  harm   22.5  effort   1670
+  test5   cov 1.0 Q-learner         cost   64.8  harm   40.3  effort   1222
+  test5   cov 0.5 Min. obligation   cost  222.4  harm  214.6  effort    388
+  test5   cov 0.5 Static gates      cost   57.5  harm   40.4  effort    853
+  test5   cov 0.5 Bandit            cost   60.0  harm   26.9  effort   1653
+  test5   cov 0.5 Q-learner         cost   80.5  harm   57.3  effort   1162
+  test5   cov 0.0 Min. obligation   cost  419.7  harm  419.7  effort      0
+  test5   cov 0.0 Static gates      cost   59.1  harm   42.4  effort    835
+  test5   cov 0.0 Bandit            cost   66.1  harm   33.7  effort   1620
+  test5   cov 0.0 Q-learner         cost  113.6  harm   92.6  effort   1049
+  fresh50 cov 1.0 Min. obligation   cost  127.7  harm  115.7  effort    600
+  fresh50 cov 1.0 Static gates      cost   63.6  harm   46.3  effort    867
+  fresh50 cov 1.0 Bandit            cost   53.0  harm   18.9  effort   1681
+  fresh50 cov 1.0 Q-learner         cost   66.1  harm   41.6  effort   1225
+  fresh50 cov 0.5 Min. obligation   cost  227.1  harm  219.3  effort    386
+  fresh50 cov 0.5 Static gates      cost   64.5  harm   47.5  effort    850
+  fresh50 cov 0.5 Bandit            cost   55.8  harm   22.6  effort   1661
+  fresh50 cov 0.5 Q-learner         cost   82.3  harm   59.1  effort   1160
+  fresh50 cov 0.0 Min. obligation   cost  418.0  harm  418.0  effort      0
+  fresh50 cov 0.0 Static gates      cost   65.2  harm   48.6  effort    833
+  fresh50 cov 0.0 Bandit            cost   60.0  harm   27.3  effort   1633
+  fresh50 cov 0.0 Q-learner         cost  114.7  harm   93.8  effort   1045
+
+Derived
+  breakeven effort weight, bandit vs static gates, baseline [fresh50]: 0.0331
+  breakeven effort weight, bandit vs static gates, baseline [test5]: 0.0206
+  released share under stress, static gates, percent [test5]: 99.2493
+  released share under stress, bandit, percent [test5]: 93.6010
+  released share under stress, Q-learner seed 0, percent [test5]: 96.1155
+  hazard rate among cases no rule obligates, baseline, percent [test5]: 3.2500
+  released share under stress, static gates, percent [fresh50]: 99.3897
+  released share under stress, bandit, percent [fresh50]: 93.7795
+  released share under stress, Q-learner seed 0, percent [fresh50]: 96.2451
+  hazard rate among cases no rule obligates, baseline, percent [fresh50]: 3.1016
+
+Completed in 194 s

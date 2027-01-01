@@ -1,0 +1,80 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{244A50}
+\definecolor{edge}{HTML}{8A8A8A}
+\begin{document}
+\small
+\begin{tikzpicture}[
+  sep/.style={edge!45,line width=.4pt},
+  ref/.style={edge,line width=.8pt},
+  wins/.style={anchor=west,xshift=4pt,font=\footnotesize},
+  winhead/.style={anchor=south west,xshift=4pt,font=\footnotesize\itshape},
+  reflab/.style={anchor=south,font=\footnotesize,text=edge}]
+\begin{groupplot}[
+  group style={group size=2 by 1,horizontal sep=1.6cm},
+  width=4.3cm,height=7.4cm,scale only axis,
+  xmin=-15,xmax=40,ymin=0.4,ymax=16.6,
+  xtick={-10,0,10,20,30,40},
+  xticklabel style={font=\footnotesize},
+  title style={font=\small,yshift=10pt},
+  ytick style={draw=none},
+  yticklabel style={font=\footnotesize},
+  axis line style={edge},
+  tick style={edge},
+  clip=false,
+  mean/.style={only marks,mark=*,mark size=1.7pt,color=ink,
+    error bars/.cd,x dir=both,x explicit,error bar style={line width=.9pt,color=ink},error mark=|},
+  seed/.style={only marks,mark=o,mark size=1.6pt,color=ink,
+    error bars/.cd,x dir=both,x explicit,error bar style={line width=.6pt,color=ink},error mark=|},
+]
+\nextgroupplot[title={(a) Baseline},ytick={16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1},yticklabels={{\textbf{LinUCB bandit}},{All seven levels},{Levels 1 to 5},{Levels 1, 5, 6, 7},{Levels 1 and 5},{\textbf{Q-learner, five-seed mean}},{All seven levels},{Levels 1 to 5},{Levels 1, 5, 6, 7},{Levels 1 and 5},{\textbf{Q-learner, all seven levels, by seed}},{Seed 0 (protocol)},{Seed 1},{Seed 2},{Seed 3},{Seed 4}}]
+\draw[sep] (axis cs:-15,11.5) -- (axis cs:40,11.5);
+\draw[sep] (axis cs:-15,6.5) -- (axis cs:40,6.5);
+\draw[ref] (axis cs:0,0.4) -- (axis cs:0,16.6);
+\node[reflab] at (axis cs:0,16.6) {threshold};
+\addplot[mean] coordinates {(-10.684,15) += (2.150,0) -= (2.150,0) (17.118,14) += (1.182,0) -= (1.182,0) (-9.763,13) += (1.965,0) -= (1.965,0) (-1.328,12) += (1.048,0) -= (1.048,0) (2.454,10) += (1.329,0) -= (1.329,0) (14.685,9) += (1.251,0) -= (1.251,0) (-10.249,8) += (1.745,0) -= (1.745,0) (3.957,7) += (1.042,0) -= (1.042,0)};
+\addplot[seed] coordinates {(-9.180,5) += (2.073,0) -= (2.073,0) (3.057,4) += (1.185,0) -= (1.185,0) (-0.298,3) += (1.844,0) -= (1.844,0) (21.776,2) += (2.018,0) -= (2.018,0) (-3.086,1) += (1.631,0) -= (1.631,0)};
+\node[wins] at (axis cs:40,15) {44/50};
+\node[wins] at (axis cs:40,14) {0/50};
+\node[wins] at (axis cs:40,13) {45/50};
+\node[wins] at (axis cs:40,12) {32/50};
+\node[wins] at (axis cs:40,10) {12/50};
+\node[wins] at (axis cs:40,9) {0/50};
+\node[wins] at (axis cs:40,8) {47/50};
+\node[wins] at (axis cs:40,7) {7/50};
+\node[wins] at (axis cs:40,5) {46/50};
+\node[wins] at (axis cs:40,4) {15/50};
+\node[wins] at (axis cs:40,3) {25/50};
+\node[wins] at (axis cs:40,2) {0/50};
+\node[wins] at (axis cs:40,1) {36/50};
+\node[winhead] at (axis cs:40,16.6) {Cheaper on};
+\nextgroupplot[title={(b) Capacity stress},ytick={16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1},yticklabels={}]
+\draw[sep] (axis cs:-15,11.5) -- (axis cs:40,11.5);
+\draw[sep] (axis cs:-15,6.5) -- (axis cs:40,6.5);
+\draw[ref] (axis cs:0,0.4) -- (axis cs:0,16.6);
+\node[reflab] at (axis cs:0,16.6) {threshold};
+\addplot[mean] coordinates {(29.883,15) += (1.745,0) -= (1.745,0) (17.787,14) += (1.079,0) -= (1.079,0) (18.823,13) += (1.822,0) -= (1.822,0) (-0.875,12) += (0.815,0) -= (0.815,0) (18.824,10) += (1.310,0) -= (1.310,0) (15.580,9) += (1.189,0) -= (1.189,0) (19.733,8) += (1.479,0) -= (1.479,0) (4.405,7) += (0.757,0) -= (0.757,0)};
+\addplot[seed] coordinates {(15.209,5) += (1.695,0) -= (1.695,0) (6.494,4) += (1.300,0) -= (1.300,0) (21.263,3) += (1.761,0) -= (1.761,0) (35.930,2) += (1.607,0) -= (1.607,0) (15.225,1) += (1.531,0) -= (1.531,0)};
+\node[wins] at (axis cs:40,15) {0/50};
+\node[wins] at (axis cs:40,14) {0/50};
+\node[wins] at (axis cs:40,13) {1/50};
+\node[wins] at (axis cs:40,12) {33/50};
+\node[wins] at (axis cs:40,10) {0/50};
+\node[wins] at (axis cs:40,9) {0/50};
+\node[wins] at (axis cs:40,8) {0/50};
+\node[wins] at (axis cs:40,7) {4/50};
+\node[wins] at (axis cs:40,5) {0/50};
+\node[wins] at (axis cs:40,4) {4/50};
+\node[wins] at (axis cs:40,3) {0/50};
+\node[wins] at (axis cs:40,2) {0/50};
+\node[wins] at (axis cs:40,1) {0/50};
+\node[winhead] at (axis cs:40,16.6) {Cheaper on};
+\end{groupplot}
+\node[anchor=north,font=\footnotesize] at ($(group c1r1.south)!0.5!(group c2r1.south)+(0,-0.55)$)
+  {Cost difference, learner minus static risk threshold, per 1,000 arrivals (negative favors the learner)};
+\end{tikzpicture}
+\end{document}
